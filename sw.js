@@ -1,5 +1,5 @@
 // Network first, saved copy when offline.
-const C='target-v3',FILES=['./','index.html','logo.svg','target-logo.png','manifest.webmanifest'];
+const C='target-v4',FILES=['./','index.html','logo.svg','target-logo.png','manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.location.origin))return;

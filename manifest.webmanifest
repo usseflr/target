@@ -1,1 +1,1 @@
-{"name":"Target","short_name":"Target","start_url":"./","scope":"./","display":"standalone","background_color":"#0a3b47","theme_color":"#0a3b47","icons":[{"src":"target-logo.png","sizes":"512x512","type":"image/png"},{"src":"logo.svg","sizes":"any","type":"image/svg+xml"}]}
+{"name":"Target","short_name":"Target","start_url":"./","scope":"./","display":"standalone","background_color": "#F4F5FD","theme_color":"#5B5BF0","icons":[{"src":"target-logo.png","sizes":"512x512","type":"image/png"},{"src":"logo.svg","sizes":"any","type":"image/svg+xml"}]}
