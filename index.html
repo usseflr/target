@@ -43,7 +43,7 @@ main{display:grid;min-height:calc(100% - 62px)}
 }
 </style>
 <header class="top"><span class="brand"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><rect width="48" height="48" rx="13" fill="url(#lg)"/><defs><linearGradient id="lg" x2="1" y2="1"><stop stop-color="#1a8793"/><stop offset="1" stop-color="#07303b"/></linearGradient></defs><path d="M31.5 12.7A14 14 0 1 0 37.4 21" fill="none" stroke="#8fd3cd" stroke-width="4" stroke-linecap="round"/><path d="M17 24.5l6.5 6.5L39 11.5" fill="none" stroke="#f0cf8e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Target</span><button class="btn alt" data-act="settings">Settings</button></header>
-<nav aria-label="Pages"><span class="brand"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><rect width="48" height="48" rx="13" fill="url(#lh)"/><defs><linearGradient id="lh" x2="1" y2="1"><stop stop-color="#1a8793"/><stop offset="1" stop-color="#07303b"/></linearGradient></defs><path d="M31.5 12.7A14 14 0 1 0 37.4 21" fill="none" stroke="#8fd3cd" stroke-width="4" stroke-linecap="round"/><path d="M17 24.5l6.5 6.5L39 11.5" fill="none" stroke="#f0cf8e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Target</span><a href="#day">Today</a><a href="#week">Week</a><a href="#month">Month</a><a href="#year">Year</a><a href="#focus">Focus</a><button class="set" data-act="settings">Settings</button></nav>
+<nav aria-label="Pages"><span class="brand"><svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><rect width="48" height="48" rx="13" fill="url(#lh)"/><defs><linearGradient id="lh" x2="1" y2="1"><stop stop-color="#1a8793"/><stop offset="1" stop-color="#07303b"/></linearGradient></defs><path d="M31.5 12.7A14 14 0 1 0 37.4 21" fill="none" stroke="#8fd3cd" stroke-width="4" stroke-linecap="round"/><path d="M17 24.5l6.5 6.5L39 11.5" fill="none" stroke="#f0cf8e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Target</span><a href="#day">Today</a><a href="#week">Week</a><a href="#month">Month</a><a href="#year">Year</a><a href="#focus">Focus</a><a href="#ideas">Ideas</a><a href="#money">Money</a><button class="set" data-act="settings">Settings</button></nav>
 <main>
 
 <style>
@@ -64,6 +64,7 @@ main{display:grid;min-height:calc(100% - 62px)}
 <section class="view" id="v-today"><div class="blue"><div class="in"><div><p class="soft" id="date"></p><h1 id="hi">Your day</h1><p id="sum" style="margin-top:10px"></p></div><div id="ros"></div><div class="full"><p class="soft">Next up</p><p id="one"></p></div><button class="btn lemon full" id="urge" data-act="urge">I feel like scrolling</button></div></div>
 <div class="work"><div id="msg" class="soft" role="status">Loading your data…</div><div id="setup" hidden></div>
 <div id="tbody" hidden style="display:contents">
+<button class="btn lemon" style="min-height:56px;font-size:17px" data-act="plan">Help me plan my day</button>
 <form class="add" id="addf"><input id="ntitle" placeholder="What do you need to do?" aria-label="New task" autocomplete="off" maxlength="200"><div class="o"><select id="narea" aria-label="Area"></select><select id="nwhen" aria-label="When"><option value="0">Today</option><option value="1">Tomorrow</option><option value="w">This week</option><option value="">Later</option></select><button type="button" class="tog" id="nbig" aria-pressed="false">Top 3</button></div><div class="row"><button class="btn grow">Add task</button><button type="button" class="btn alt" data-act="dump">Brain dump</button></div></form>
 <div id="late"></div>
 <section class="sec"><header><h2>Top 3</h2><span class="soft" id="load"></span></header><div id="big"></div></section>
@@ -84,7 +85,9 @@ main{display:grid;min-height:calc(100% - 62px)}
 .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}.wall h3{font-size:15px;margin-bottom:5px}.wall .m{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px}.wall .m i{aspect-ratio:1;clip-path:var(--star);background:#ffffff26}.wall button{align-self:start;text-align:left;color:#fff}.wall .t{background:#fff}
 .goal{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:9px}.goal .bar{height:16px;background:var(--fill)}.goal .bar i{display:block;height:100%;background:var(--act);transition:width .4s}.goal.ok .bar i{background:var(--lemon)}
 </style>
-<section class="view" id="v-week" hidden><div class="blue"><div class="in"><div class="row"><h1 class="grow" id="wt"></h1><button class="arr" data-act="wprev" aria-label="Previous week">‹</button><button class="arr" data-act="wnext" aria-label="Next week">›</button></div><div class="wk" id="wros"></div><div class="nums" id="wnum"></div><p id="wtip"></p></div></div><div class="work"><section class="sec"><header><h2>This week, no day yet</h2><button class="go" data-act="newweek">Add</button></header><div id="wpool" class="dcol" data-drop="w"></div></section><section class="sec" id="wdays" style="display:grid;gap:22px" aria-label="Days of the week"></section><section class="sec"><header><h2>Where your effort went</h2></header><div class="bars" id="wbars"></div></section><section class="sec"><header><h2>Later</h2><button class="go" data-act="newlater">Add</button></header><div id="later" class="dcol" data-drop="l"></div></section></div></section>
+<section class="view" id="v-week" hidden><div class="blue"><div class="in"><div class="row"><h1 class="grow" id="wt"></h1><button class="arr" data-act="wprev" aria-label="Previous week">‹</button><button class="arr" data-act="wnext" aria-label="Next week">›</button></div><div class="wk" id="wros"></div><div class="nums" id="wnum"></div><p id="wtip"></p><button class="btn lemon" data-act="planw">Plan my week with me</button></div></div><div class="work"><section class="sec"><header><h2>This week, no day yet</h2><button class="go" data-act="newweek">Add</button></header><div id="wpool" class="dcol" data-drop="w"></div></section><section class="sec" id="wdays" style="display:grid;gap:22px" aria-label="Days of the week"></section><section class="sec"><header><h2>Where your effort went</h2></header><div class="bars" id="wbars"></div></section><section class="sec"><header><h2>Habit tracker</h2></header><div id="whab" class="scroll"></div></section>
+<section class="sec" style="display:grid;gap:12px"><h2>Weekly review</h2><label>What went well? What can be improved?<textarea class="wr" data-k="i" id="wr-i" maxlength="2000"></textarea></label><label>What am I grateful for?<textarea class="wr" data-k="g" id="wr-g" maxlength="2000"></textarea></label><label>Notes<textarea class="wr" data-k="n" id="wr-n" maxlength="2000"></textarea></label></section>
+<section class="sec"><header><h2>Later</h2><button class="go" data-act="newlater">Add</button></header><div id="later" class="dcol" data-drop="l"></div></section></div></section>
 
 <section class="view" id="v-month" hidden><div class="blue"><div class="in"><div class="row"><h1 class="grow" id="mt"></h1><button class="arr" data-act="mprev" aria-label="Previous month">‹</button><button class="arr" data-act="mnext" aria-label="Next month">›</button></div><div class="cal" id="cal"></div><div class="key" id="key"><span><i data-l="1"></i>started</span><span><i data-l="2"></i>half or more</span><span><i data-l="3"></i>all done</span></div></div></div><div class="work"><section class="sec"><header><h2>Goals for this month</h2><button class="btn" data-act="newgoalm">Add goal</button></header><div id="mgoals"></div></section><section class="sec"><header><h2>Habits this month</h2></header><div class="bars" id="mhab"></div></section></div></section>
 
@@ -95,6 +98,14 @@ main{display:grid;min-height:calc(100% - 62px)}
 ul.rules{margin:0;padding-left:20px;display:grid;gap:8px}
 </style>
 <section class="view" id="v-focus" hidden><div class="blue"><div class="in"><h1 id="ftitle">One thing, no phone</h1><div id="fros" style="width:100%;display:grid;place-items:center"></div><div id="clock" role="timer">25:00</div><div class="row" id="fbtn"></div><p class="soft" id="fout"></p></div></div><div class="work"><section class="sec" style="display:grid;gap:14px"><h2>What will you work on?</h2><label>Task<select id="ftask"></select></label><div class="seg" id="flen"></div></section><form class="sec" id="park" style="display:grid;gap:10px"><h2>Got a stray thought?</h2><p class="soft">Park it here and keep going. You will find it under Later, on the Week page.</p><div class="row"><input id="parkt" class="grow" style="width:auto" aria-label="Thought" maxlength="200" autocomplete="off"><button class="btn alt">Park it</button></div></form><section class="sec" style="display:grid;gap:10px"><h2>Before you start</h2><ul class="rules"><li>Put your phone in another room, or face down.</li><li>Block Instagram, TikTok and Facebook with Digital Wellbeing (Android) or Screen Time (iPhone).</li><li>Keep only the page you need open.</li></ul><p class="soft">Keep this page open to hear the timer ring. If you close it, the time still counts, without sound.</p></section></div></section>
+<section class="view" id="v-ideas" hidden><div class="blue"><div class="in"><div><h1>New ideas</h1><p id="icount" style="margin-top:10px"></p></div><div><p class="soft">A spark to think about</p><p id="spark"></p></div><div class="row"><button class="btn lemon" data-act="spark">Give me a spark</button><button class="btn ghost" data-act="sparksave">Save it as an idea</button></div></div></div>
+<div class="work"><form class="add" id="ideaf"><input id="ititle" placeholder="Write the idea before it disappears" aria-label="Idea" autocomplete="off" maxlength="200"><textarea id="inote" aria-label="Details" placeholder="Details, links, why it could work (optional)" maxlength="2000"></textarea><div class="row"><select id="iarea" aria-label="Area" style="flex:1"></select><button class="btn grow">Save idea</button></div></form><div class="seg" id="ifilt"></div><div id="ilist"></div></div></section>
+<section class="view" id="v-money" hidden><div class="blue"><div class="in"><div class="row"><h1 class="grow" id="mmt"></h1><button class="arr" data-act="mmprev" aria-label="Previous month">‹</button><button class="arr" data-act="mmnext" aria-label="Next month">›</button></div><div><p class="soft">Kept this month</p><p id="mnet" style="font:700 44px/1.05 'Reem Kufi',sans-serif"></p></div><div class="nums" id="mnums"></div><div><div class="sbar"><i id="msbar"></i></div><p id="msave" class="soft" style="margin-top:6px"></p></div></div></div>
+<div class="work"><form class="add" id="moneyf"><div class="seg" id="mkind"><button type="button" data-act="mk" data-n="in" aria-pressed="true">Income</button><button type="button" data-act="mk" data-n="ex" aria-pressed="false">Expense</button></div><div class="o2"><input id="mamt" inputmode="decimal" placeholder="Amount" aria-label="Amount" autocomplete="off" maxlength="14"><select id="mcur" aria-label="Currency"><option>MAD</option><option>USD</option><option>EUR</option><option>AED</option><option>SAR</option></select></div><div class="o2"><select id="mcat" aria-label="Source or category"></select><select id="macct" aria-label="Account"><option>CIH Bank</option><option>Payoneer</option><option>Cash</option></select></div><input id="mnote" placeholder="Note (optional)" maxlength="120" aria-label="Note" autocomplete="off"><button class="btn">Add entry</button></form>
+<section class="sec"><header><h2>Income by source</h2></header><div class="bars" id="minc"></div></section>
+<section class="sec"><header><h2>Spending vs budget</h2><button class="go" data-act="msettings">Budget and rates</button></header><div id="mbud" style="display:grid;gap:14px"></div></section>
+<section class="sec"><header><h2>Net by account</h2></header><div id="macc"></div></section>
+<section class="sec"><header><h2>Entries this month</h2></header><div id="mlist"></div></section></div></section>
 </main>
 
 <style>
@@ -128,6 +139,15 @@ dialog{background:light-dark(#f7fbfbf0,#0d2a33f2);border-radius:24px}#pause{back
 @media(max-width:860px){nav{top:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:12px;right:12px;width:auto;margin:0;padding:6px}.view{padding:calc(12px + env(safe-area-inset-top,0px)) 12px 110px;gap:14px}.blue{padding:22px 20px;border-radius:24px}.sec,.add,#setup{padding:16px}.work{gap:14px}#toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}}
 .brand{display:flex;align-items:center;gap:10px;font:700 23px/1 "Reem Kufi",sans-serif}nav .brand{padding:0 18px 0 5px}.top{display:none}
 @media(max-width:860px){nav .brand{display:none}.top{display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 0}.view{padding-top:12px}}
+.idea{display:grid;gap:6px;padding:14px 0;border-bottom:1px solid var(--line)}.idea:last-child{border-bottom:0}.idea p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--soft)}.ist{width:auto;min-height:40px;padding:4px 8px;font-size:14px}
+#spark{font:600 22px/1.3 "Reem Kufi","Readex Pro",sans-serif;overflow-wrap:anywhere}.add textarea{min-height:70px}
+@media(max-width:860px){nav a{font-size:14px;padding:0 2px}}
+.scroll{overflow-x:auto}.hg{display:grid;grid-template-columns:minmax(96px,1.7fr) repeat(7,minmax(36px,1fr));gap:5px;align-items:center;text-align:center;font-size:12px;min-width:340px;margin-bottom:6px}.hn{text-align:left;font-size:14px;overflow-wrap:anywhere}.nowd{color:var(--act)!important;font-weight:600}
+.hk{min-height:44px;border-radius:11px;background:var(--fill);box-shadow:inset 0 0 0 1px var(--line);transition:transform .2s,background-color .2s}.hk.y{background:var(--act);box-shadow:none}.hk.n{opacity:.4}.hk:active{transform:scale(.9)}
+.o2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sbar{height:12px;border-radius:7px;background:#ffffff26;overflow:hidden}.sbar i{display:block;height:100%;width:0;background:var(--lemon);transition:width .4s}
+.bud{display:grid;gap:5px;font-size:15px}.bud .b{display:block;height:12px;border-radius:7px;background:var(--fill);overflow:hidden;position:relative}.bud .b::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--c);border-radius:7px}
+.mr{border-bottom:1px solid var(--line)}.mr:last-child{border-bottom:0}.mrow{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:10px 0;min-height:58px}.mrow span{display:grid;gap:2px;overflow-wrap:anywhere}.mrow small{font-size:13px}.pos{color:var(--act)}.neg{color:var(--bad)}.mrow b:last-child{white-space:nowrap}
+@media(max-width:430px){nav a{font-size:12.5px}}
 </style>
 <div id="toast" role="status" hidden></div>
 
@@ -156,7 +176,7 @@ const nice=s=>DN[D(s).getDay()]+' '+D(s).getDate()+' '+MN[D(s).getMonth()];
 const dur=m=>m<60?Math.round(m)+' min':Math.floor(m/60)+'h'+(Math.round(m%60)?String(Math.round(m%60)).padStart(2,'0'):'');
 
 // store: one doc per item; db when available, else this device
-const S={open:new Map,fin:new Map,reps:new Map,days:new Map,goals:new Map,conf:new Map};
+const S={open:new Map,fin:new Map,reps:new Map,days:new Map,goals:new Map,conf:new Map,ideas:new Map,money:new Map,weeks:new Map};
 let mode='',root='',db=null,ready=false;
 const LK='zellij-v1',wait={},fly={},busy={};
 const AR0={gcc:['COD Gulf','#c78a1e'],ma:['COD Morocco','#d6452f'],dp:['DeutschPro','#3f7fd1'],me:['Personal','#17917f']};
@@ -177,7 +197,7 @@ async function flush(k){if(busy[k])return;busy[k]=1;
     for(let i=0;;i++){try{await(w.gone?ref.delete():ref.set(w.body));break}catch(e){if(e?.code=='unavailable'&&i<3){await new Promise(r=>setTimeout(r,700*(i+1)+Math.random()*500));continue}toast('Not saved. Check your connection and try again.');break}}
     delete fly[k]}
   busy[k]=0}
-function load(){const t=today(),left=new Set(['open','fin','reps','days','goals','conf']);
+function load(){const t=today(),left=new Set(['open','fin','reps','days','goals','conf','ideas','money','weeks']);
   const slow=setTimeout(()=>{$('#msg').hidden=false;$('#msg').textContent='Slow connection, still loading your data…'},10000);
   const sub=(name,c,q)=>q.onSnapshot(s=>{
     const m=new Map(s.docs.map(d=>[d.id,d.data()]));
@@ -188,7 +208,7 @@ function load(){const t=today(),left=new Set(['open','fin','reps','days','goals'
   const col=c=>db.collection(root+c);
   sub('open','tasks',col('tasks').where('done','==',false));
   sub('fin','tasks',col('tasks').where('on','>=',plus(t,-45)));
-  sub('reps','reps',col('reps'));sub('goals','goals',col('goals'));sub('conf','conf',col('conf'));
+  sub('reps','reps',col('reps'));sub('goals','goals',col('goals'));sub('conf','conf',col('conf'));sub('ideas','ideas',col('ideas'));sub('weeks','weeks',col('weeks'));sub('money','money',col('money').where('d','>=',(+t.slice(0,4)-1)+'-01-01'));
   sub('days','days',col('days').where('d','>=',(+t.slice(0,4)-1)+'-01-01'))}
 async function boot(){
   try{if(window.claude?.use){const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);const id=d&&u&&await u.id();if(id){db=d;root='data/users/'+id+'/lists/';mode='db';return load()}}}catch{}
@@ -204,7 +224,7 @@ function score(d){const p=plan(d),r=[...p.rt,...p.h],n=p.t.filter(x=>x.done).len
 const pct=d=>d==today()?score(d).p:day(d).p||0;
 const lev=p=>p>=1?3:p>=.5?2:p>0?1:0;
 function streak(h){let d=today(),n=0;if(!day(d).r?.[h.id])d=plus(d,-1);for(let i=0;i<400&&d>=h.from;i++,d=plus(d,-1)){if(!on(h,d))continue;if(day(d).r?.[h.id])n++;else break}return n}
-const addTask=(o)=>{const id=uid();save('tasks',id,{t:o.t,a:o.a||'me',d:o.d||'',w:o.w||'',big:!!o.big,min:o.min||0,done:false,on:'',c:Date.now()});return id};
+const addTask=(o)=>{const id=uid();save('tasks',id,{t:o.t,a:o.a||'me',d:o.d||'',w:o.w||'',big:!!o.big,min:o.min||0,at:o.at||'',done:false,on:'',c:o.c||Date.now()});return id};
 const bigN=d=>tasks().filter(x=>x.big&&(x.done?x.on==d:x.d==d)).length;
 function toggleTask(id){const x=get('tasks',id),t=today();if(!x)return;const dn=!x.done;const was=x.on;
   save('tasks',id,{done:dn,on:dn?t:'',d:dn?(x.d||t):x.d});const dd=dn?t:was||t;setDay(dd,{t:{[id]:dn?x.t:0}});
@@ -213,12 +233,12 @@ const toggleRep=(id,d=today())=>setDay(d,{r:{[id]:day(d).r?.[id]?0:1}});
 
 // views
 const meta=(a,extra='')=>`<small><span class="ar" style="--c:${area(a)[1]}">${E(area(a)[0])}</span>${extra}</small>`;
-const row=x=>`<div class="task${x.done?' done':''}" draggable="true" data-id="${E(x.id)}"><button class="ck" data-act="tick" aria-pressed="${!!x.done}" aria-label="Done: ${E(x.t)}"><i></i></button><button class="tt" data-act="edit"><b>${E(x.t)}</b>${meta(x.a,(x.min?`<span>${dur(x.min)}</span>`:'')+(x.big?'<span>top 3</span>':''))}</button>${x.done?'<span></span>':'<button class="go" data-act="start">Start</button>'}</div>`;
+const row=x=>`<div class="task${x.done?' done':''}" draggable="true" data-id="${E(x.id)}"><button class="ck" data-act="tick" aria-pressed="${!!x.done}" aria-label="Done: ${E(x.t)}"><i></i></button><button class="tt" data-act="edit"><b>${E(x.t)}</b>${meta(x.a,(x.at?`<span>${E(x.at)}</span>`:'')+(x.min?`<span>${dur(x.min)}</span>`:'')+(x.big?'<span>top 3</span>':''))}</button>${x.done?'<span></span>':'<button class="go" data-act="start">Start</button>'}</div>`;
 const rrow=(x,d)=>{const y=!!day(d).r?.[x.id];return`<div class="task${y?' done':''}" data-id="${E(x.id)}"><button class="ck" data-act="rtick" aria-pressed="${y}" aria-label="Done: ${E(x.t)}"><i></i></button><button class="tt" data-act="redit"><b>${E(x.t)}</b>${meta(x.a,'<span>repeats</span>')}</button>${y?'<span></span>':'<button class="go" data-act="start">Start</button>'}</div>`};
 const ord=(a,b)=>a.done-b.done||a.c-b.c;
 const H=(s,h)=>{const e=$(s);if(e._h!==h){const f=document.activeElement,k=e.contains(f)&&f.dataset.act&&[f.dataset.act,f.closest('[data-id]')?.dataset.id];e._h=h;e.innerHTML=h;if(k)[...e.querySelectorAll(`[data-act="${k[0]}"]`)].find(b=>b.closest('[data-id]')?.dataset.id==k[1])?.focus({preventScroll:true})}};
 const T=(s,t)=>{$(s).textContent=t};
-const V={day:'v-today',week:'v-week',month:'v-month',year:'v-year',focus:'v-focus'};
+const V={day:'v-today',week:'v-week',month:'v-month',year:'v-year',focus:'v-focus',ideas:'v-ideas',money:'v-money'};
 let view='day',wk='',mo='',yr=0;
 function nextUp(){const t=today(),p=plan(t);return p.t.filter(x=>!x.done).sort((a,b)=>b.big-a.big||a.c-b.c)[0]||p.rt.find(x=>!day(t).r?.[x.id])}
 
@@ -235,7 +255,7 @@ function draw(){
   const m=$('#msg');if(ready){m.hidden=mode=='db';m.textContent='Saved on this device only for now.'}
   $$('nav a').forEach(a=>a.hash.slice(1)==view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   for(const k in V)$('#'+V[k]).hidden=k!=view;
-  ({day:dToday,week:dWeek,month:dMonth,year:dYear,focus:dFocus})[view]();
+  ({day:dToday,week:dWeek,month:dMonth,year:dYear,focus:dFocus,ideas:dIdeas,money:dMoney})[view]();
 }
 function dToday(){const t=today(),p=plan(t),s=score(t),dy=day(t),fresh=ready&&!cfg().setup&&!S.reps.size&&!tasks().length;
   $('#setup').hidden=!fresh;$('#tbody').hidden=fresh;if(fresh)drawSetup();
@@ -265,6 +285,9 @@ function dWeek(){const t=today(),ds=[0,1,2,3,4,5,6].map(i=>plus(wk,i));
   H('#wdays',ds.map(d=>{const l=tasks().filter(x=>x.done?x.on==d:x.d==d).sort(ord),r=[...S.reps.values()].filter(x=>x.k=='task'&&on(x,d)).length;return`<section class="dcol${d==t?' now':''}" data-drop="${d}"><header class="row"><h3 class="grow">${nice(d)}${d==t?' (today)':''}</h3><button class="go" data-act="newon" data-d="${d}">Add</button></header>${l.map(row).join('')}${r?`<p class="soft">+ ${r} repeating</p>`:l.length?'':'<p class="soft">Nothing planned</p>'}</section>`}).join(''));
   const fa={},ta={};a.forEach(x=>{for(const k in x.fa||{})fa[k]=(fa[k]||0)+x.fa[k]});ds.forEach(d=>{tasks().forEach(x=>{if(x.done&&x.on==d)ta[x.a]=(ta[x.a]||0)+1});for(const id in day(d).r||{}){const r=S.reps.get(id);if(day(d).r[id]&&r?.k=='task')ta[r.a]=(ta[r.a]||0)+1}});
   const mx=Math.max(1,...Object.values(ta));H('#wbars',Object.keys(AR0).map(k=>`<div style="--c:${area(k)[1]}"><span>${E(area(k)[0])}</span><i style="width:${(ta[k]||0)/mx*100}%"></i><span class="soft">${ta[k]||0}${fa[k]?', '+dur(fa[k]):''}</span></div>`).join(''));
+  (()=>{const hs=[...S.reps.values()].filter(x=>x.k=='habit'&&!x.off).sort((a,b)=>a.c-b.c).slice(0,8);
+  H('#whab',hs.length?`<div class="hg"><span></span>${ds.map(d=>`<span class="soft${d==t?' nowd':''}">${['S','M','T','W','T','F','S'][D(d).getDay()]}<br>${D(d).getDate()}</span>`).join('')}</div>`+hs.map(h=>`<div class="hg" data-id="${E(h.id)}"><span class="hn">${E(h.t)}</span>${ds.map(d=>`<button class="hk${day(d).r?.[h.id]?' y':''}${on(h,d)?'':' n'}" data-act="hk" data-d="${d}" aria-pressed="${!!day(d).r?.[h.id]}" aria-label="${E(h.t)}, ${nice(d)}"></button>`).join('')}</div>`).join(''):'<p class="empty">Add habits on Today and they appear here.</p>');
+  const wr=S.weeks.get(wk)||{};for(const k of['i','g','n']){const e=$('#wr-'+k),v=wr[k]||'';if(document.activeElement!=e&&e.dataset.w!=wk+'|'+v){e.value=v;e.dataset.w=wk+'|'+v}}})();
   H('#later',tasks().filter(x=>!x.done&&!x.d&&!x.w).sort(ord).map(row).join('')||'<p class="empty">Ideas whose time has not come yet.</p>');
 }
 const goals=(p)=>[...S.goals.values()].filter(g=>g.p==p).sort((a,b)=>a.c-b.c).map(g=>{const k=Math.min(1,g.n/g.target);return`<div class="goal${k>=1?' ok':''}" data-id="${E(g.id)}"><div class="row"><button class="tt grow" data-act="gedit"><b>${E(g.t)}</b>${meta(g.a)}</button><b>${E(g.n)} / ${E(g.target)} ${E(g.unit)}</b></div><div class="bar"><i style="width:${k*100}%"></i></div><div class="row"><button class="btn alt" data-act="gdec" aria-label="Decrease">−</button><button class="btn alt" data-act="ginc" aria-label="Increase">+</button><button class="go" data-act="gset">Set number</button></div></div>`}).join('')||'<p class="empty">One clear goal with a number beats ten in your head. For example: 300 delivered orders, or 8 new B1 exams.</p>';
@@ -350,7 +373,118 @@ let tt=0;function toast(m,undo){const e=$('#toast');e.innerHTML='';e.append(m);i
 const bump=(id,s)=>{const g=S.goals.get(id),st=g.target>=500?10:1;save('goals',id,{n:Math.max(0,Math.round((g.n+s*st)*100)/100)})};
 const shiftM=n=>{const[y,m]=mo.split('-').map(Number);mo=iso(new Date(y,m-1+n,1)).slice(0,7);draw()};
 const pop=i=>$$('[data-id] .ck[aria-pressed=true] i').filter(e=>e.closest('[data-id]').dataset.id==i).forEach(e=>e.classList.add('pop'));
-const A={settings:setDlg,dump:dumpDlg,close:closeDlg,urge,pstop:()=>urgeEnd(),pwin:()=>{urgeEnd('u')},plose:()=>urgeEnd('x'),
+
+// ---- planner questions
+const OPP={
+gcc:[['Test 2 new products for the Gulf market',90,3],['Shoot 3 new ad creatives with a fresh angle',120,3],['Scale your best ad: raise its budget by 20%',30,3],['Call or message unconfirmed orders',45,2],['Review COD returns and find the real cause',45,2],['Ask your courier for a better delivery rate',40,1]],
+ma:[['Test one new product for Morocco',90,3],['Improve a product page: photos, offer, price',60,3],['Follow up cancelled and no-answer orders',40,2],['Add a bundle or upsell offer',45,2],['Check ads: stop the losers, keep the winners',30,2]],
+dp:[['Record one new lesson',90,3],['Write a full B1 or B2 exam by topic',120,3],['Post one free tip on TikTok or Instagram',45,2],['Answer student questions and collect feedback',30,2],['Improve one page of the site',60,2],['Prepare a WhatsApp offer for learners',45,1]],
+me:[['Train for 30 minutes',30,2],['Read 20 pages',30,1],['Weekly money review: sales, ads, profit',45,3],['Plan the next week',30,2],['Learn something new for 45 minutes',45,2],['Call a friend or family',30,1]]};
+const START={m:510,a:780,n:1080},hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+let WZ={};
+function wiz(mode){WZ={mode,areas:Object.keys(AR0),h:5,e:'m',off:[0]};wz1()}
+function wz1(){const w=WZ,wkm=w.mode=='week';
+ ask(`<h2>${wkm?'Plan your week':'Plan your day'}</h2><p class="soft">Three quick questions. You decide what goes into the plan.</p>
+<div><p class="soft" style="margin-bottom:6px">What do you want to move forward?</p><div class="pick">${Object.keys(AR0).map(k=>`<label><input type="checkbox" name="a_${k}" id="w-a-${k}" ${w.areas.includes(k)?'checked':''}><span>${E(area(k)[0])}</span></label>`).join('')}</div></div>
+<label>Focused hours ${wkm?'per working day':'you have today'}<select name="h" id="w-h">${[2,3,4,5,6,8].map(n=>`<option value="${n}" ${n==w.h?'selected':''}>${n} hours</option>`).join('')}</select></label>
+<label>When are you sharpest?<select name="e" id="w-e">${[['m','Morning'],['a','Afternoon'],['n','Evening']].map(x=>`<option value="${x[0]}" ${x[0]==w.e?'selected':''}>${x[1]}</option>`).join('')}</select></label>
+${wkm?`<div><p class="soft" style="margin-bottom:6px">Days off</p><div class="days">${[1,2,3,4,5,6,0].map(i=>`<label><input type="checkbox" name="o${i}" id="w-o${i}" ${w.off.includes(i)?'checked':''}><span>${DN[i].slice(0,3)}</span></label>`).join('')}</div></div>`:''}
+<div class="row"><button class="btn" value="ok">Next</button><button class="btn alt" value="no" formnovalidate>Cancel</button></div>`,o=>{
+  w.areas=Object.keys(AR0).filter(k=>o['a_'+k]);if(!w.areas.length){toast('Pick at least one area.');return false}
+  w.h=+o.h;w.e=o.e;if(wkm)w.off=[0,1,2,3,4,5,6].filter(i=>o['o'+i]);wz2();return false})}
+function wz2(){const w=WZ,t=today(),W=wk||mon(t);
+ const open=tasks().filter(x=>!x.done&&(w.mode=='day'?(x.d&&x.d<=t):((x.w&&x.w<=W)||(x.d&&x.d<=plus(W,6)))));
+ w.pool=[];open.forEach(x=>w.pool.push({t:x.t,a:x.a,min:x.min||30,w:x.big?4:2,id:x.id,d:x.d,src:'task'}));
+ [...S.ideas.values()].filter(x=>x.s=='exploring').forEach(x=>w.pool.push({t:x.t,a:x.a||'me',min:45,w:2,src:'idea'}));
+ w.areas.forEach(k=>OPP[k].forEach(x=>w.pool.push({t:x[0],a:k,min:x[1],w:x[2],src:'opp'})));
+ const grp=(title,f)=>{const l=w.pool.map((x,i)=>[x,i]).filter(([x])=>f(x));return l.length?`<div><p style="margin:4px 0 6px"><b>${title}</b></p><div class="pick">${l.map(([x,i])=>`<label><input type="checkbox" name="p${i}" id="w-p${i}" ${x.src=='task'||x.w>=3?'checked':''}><span>${E(x.t)}<br><small class="soft">${dur(x.min)}</small></span></label>`).join('')}</div></div>`:''};
+ ask(`<h2>What could you do?</h2><p class="soft">Tick everything you would like to consider. The next step fits it into your time.</p>${grp('Already on your list',x=>x.src=='task')}${grp('Ideas you are exploring',x=>x.src=='idea')}${w.areas.map(k=>grp(E(area(k)[0])+': opportunities',x=>x.src=='opp'&&x.a==k)).join('')}<label>Anything else? One per line<textarea name="x" id="w-x" maxlength="1000"></textarea></label><div class="row"><button class="btn" value="ok">Build my plan</button><button class="btn alt" value="back" formnovalidate>Back</button></div>`,(o,v)=>{
+  if(v=='back'){wz1();return false}
+  w.sel=w.pool.filter((x,i)=>o['p'+i]);
+  o.x.split('\n').map(z=>z.trim()).filter(Boolean).slice(0,20).forEach(z=>w.sel.push({t:z.slice(0,200),a:w.areas[0],min:30,w:2,src:'new'}));
+  if(!w.sel.length){toast('Tick at least one thing.');return false}wz3();return false})}
+function build(){const w=WZ,t=today(),cap=w.h*51,W=wk||mon(t);
+ const it=w.sel.map((x,i)=>({...x,i})).sort((a,b)=>b.w-a.w||a.min-b.min);
+ if(w.mode=='day'){let u=0;it.forEach(x=>{x.day=t;x.pick=u==0||u+x.min<=cap;if(x.pick)u+=x.min})}
+ else{const ds=[0,1,2,3,4,5,6].map(i=>plus(W,i)).filter(d=>d>=t&&!w.off.includes(D(d).getDay()));if(!ds.length)return null;const L=Object.fromEntries(ds.map(d=>[d,0]));
+  it.filter(x=>x.src=='task'&&ds.includes(x.d)).forEach(x=>{x.day=x.d;x.pick=true;L[x.d]+=x.min});
+  it.filter(x=>!x.day).forEach(x=>{const d=ds.filter(q=>L[q]+x.min<=cap).sort((a,b)=>L[a]-L[b])[0];x.pick=!!d;x.day=d||ds[0];if(d)L[d]+=x.min})}
+ return it}
+function upd(){const b=$('#w-tot');if(!b)return;const w=WZ,cap=w.h*51,L={};let n=0;
+ $$('#dform input[data-day]:checked').forEach(c=>{L[c.dataset.day]=(L[c.dataset.day]||0)+ +c.dataset.min;n++});
+ const over=Object.entries(L).filter(([,m])=>m>cap).map(([d])=>nice(d)),tot=Object.values(L).reduce((a,m)=>a+m,0);
+ b.textContent=`${n} ${n==1?'task':'tasks'}, ${dur(tot)} planned.`+(over.length?` Too much on ${over.join(', ')}. You said ${w.h} hours.`:'');b.style.color=over.length?'var(--bad)':''}
+function wz3(){const w=WZ,it=build();if(!it){toast('This week is over. Open next week and plan it.');return false}
+ const days=[...new Set(it.map(x=>x.day))].sort();
+ const lab=x=>`<label><input type="checkbox" name="p${x.i}" id="w-q${x.i}" data-day="${x.day}" data-min="${x.min}" ${x.pick?'checked':''}><span>${E(x.t)}<br><small class="soft ar" style="--c:${area(x.a)[1]}">${E(area(x.a)[0])}, ${dur(x.min)}</small></span></label>`;
+ const body=w.mode=='day'?`<div class="pick" style="grid-template-columns:minmax(0,1fr)">${it.map(lab).join('')}</div>`:days.map(d=>`<div><p style="margin:8px 0 6px"><b>${nice(d)}</b></p><div class="pick" style="grid-template-columns:minmax(0,1fr)">${it.filter(x=>x.day==d).map(lab).join('')}</div></div>`).join('');
+ ask(`<h2>${w.mode=='day'?'Your plan for today':'Your plan for the week'}</h2><p class="soft">Suggested from your answers. Untick what you do not want.</p><p id="w-tot" role="status"></p>${body}<div class="row"><button class="btn" value="ok">Add to my plan</button><button class="btn alt" value="back" formnovalidate>Back</button></div>`,(o,v)=>{
+  if(v=='back'){wz2();return false}
+  const pk=it.filter(x=>o['p'+x.i]);if(!pk.length){toast('Tick at least one thing.');return false}
+  const cnt={},at={};let n=0;
+  for(const d of new Set(pk.map(x=>x.day))){cnt[d]=bigN(d);at[d]=START[w.e]}
+  pk.forEach((x,k)=>{const d=x.day,ex=x.src=='task'?get('tasks',x.id):null;let big=!!ex?.big;if(!big&&cnt[d]<3){big=true;cnt[d]++}
+   const a=at[d]<1380?hhmm(at[d]):'';at[d]+=x.min+10;
+   if(ex)save('tasks',x.id,{d,w:'',big,min:x.min,at:a});else addTask({t:x.t,a:x.a,d,min:x.min,big,at:a,c:Date.now()+k});n++});
+  toast(n+' tasks planned.');location.hash=w.mode=='day'?'day':'week'});
+ $('#dform').oninput=upd;upd()}
+// ---- ideas
+const IS=[['new','New'],['exploring','Exploring'],['tested','Tested'],['parked','Parked']];
+let ifilt='all',SP='';
+const SPARKS=['What do your customers complain about most, and could you sell the fix?','Which product sells in the Gulf but has not reached Morocco yet?','What would a free mini-lesson for German learners look like on TikTok?','Which task could a template or a script do for you?','Which two products could you bundle so buyers pay 30% more?','Who already reaches your buyers, and could you partner with them?','What question do your students ask again and again? Turn it into a short video.','What would you build if you had only one weekend?','Which result last month surprised you, and why?','If you could keep only one ad, which one would it be?','What small paid product could you offer to learners who finished B1?','Which step in your order process loses the most money? Fix only that one.','What could you stop doing this month without anyone noticing?','Which skill, learned in 30 days, would double your results?','What would make a student recommend your platform to a friend?','What would you do differently if you had to double your results with half the budget?'];
+function spark(){let n;do{n=SPARKS[Math.floor(Math.random()*SPARKS.length)]}while(n==SP);SP=n;T('#spark',n)}
+function sparkSave(){if(!SP)return;if(!ready)return toast('One moment, still loading.');save('ideas',uid(),{t:SP.slice(0,200),n:'',a:lsGet('area')||'gcc',s:'new',c:Date.now()});toast('Saved in New ideas.')}
+function dIdeas(){if(!SP)spark();const l=[...S.ideas.values()].sort((a,b)=>b.c-a.c);
+ T('#icount',l.length?`${l.length} ${l.length>1?'ideas':'idea'}, ${l.filter(x=>x.s=='exploring').length} being explored`:'Nothing here yet. Write the first one.');
+ const sel=$('#iarea'),opts=Object.keys(AR0).map(a=>`<option value="${a}">${E(area(a)[0])}</option>`).join('');if(sel._h!=opts){const v=sel.value;sel.innerHTML=sel._h=opts;sel.value=v||lsGet('area')||'gcc'}
+ H('#ifilt',[['all','All'],...IS].map(([k,n])=>`<button type="button" data-act="ifilt" data-n="${k}" aria-pressed="${ifilt==k}">${n}${k=='all'?'':' '+l.filter(x=>x.s==k).length}</button>`).join(''));
+ H('#ilist',l.filter(x=>ifilt=='all'||x.s==ifilt).map(x=>`<article class="idea" data-id="${E(x.id)}"><div class="row"><button class="tt grow" data-act="iedit"><b>${E(x.t)}</b>${meta(x.a)}</button><select class="ist" aria-label="Status">${IS.map(([k,n])=>`<option value="${k}" ${x.s==k?'selected':''}>${n}</option>`).join('')}</select></div>${x.n?`<p>${E(x.n)}</p>`:''}<button class="go" style="justify-self:start;margin-left:-12px" data-act="i2t">Make it a task</button></article>`).join('')||`<p class="empty">${l.length?'No ideas with this status.':'Write ideas here the moment they come. Sort them later.'}</p>`)}
+function idea2task(id){const x=S.ideas.get(id);if(!x)return;addTask({t:x.t,a:x.a||'me',w:mon(today()),min:45});if(x.s=='new')save('ideas',id,{s:'exploring'});toast('Added to This week.')}
+function ideaDlg(id){const x=S.ideas.get(id);if(!x)return;
+ ask(`<h2>Edit idea</h2><label>Idea<input name="t" id="d-t" required maxlength="200" value="${E(x.t)}"></label><label>Details<textarea name="n" id="d-n" maxlength="2000">${E(x.n)}</textarea></label>${arSel(x.a)}<label>Status<select name="s" id="d-s">${IS.map(([k,n])=>`<option value="${k}" ${x.s==k?'selected':''}>${n}</option>`).join('')}</select></label>${foot(1)}`,(o,v)=>{
+  if(v=='del'){const b={...x};save('ideas',id,null);return toast('Deleted.',()=>save('ideas',id,b))}
+  if(!o.t.trim())return false;save('ideas',id,{t:o.t.trim(),n:o.n.trim(),a:o.a,s:o.s})})}
+$('#ideaf').onsubmit=e=>{e.preventDefault();const i=$('#ititle'),v=i.value.trim();if(!v)return i.focus();if(!ready)return toast('One moment, still loading.');
+ save('ideas',uid(),{t:v.slice(0,200),n:$('#inote').value.trim().slice(0,2000),a:$('#iarea').value,s:'new',c:Date.now()});lsSet('area',$('#iarea').value);i.value='';$('#inote').value='';i.focus();toast('Idea saved.')};
+$('#ilist').addEventListener('change',e=>{const q=e.target.closest('.ist');if(q)save('ideas',q.closest('[data-id]').dataset.id,{s:q.value})});
+
+// ---- money
+const CUR={MAD:1,USD:10,EUR:10.8,AED:2.7,SAR:2.65},XC=['Food','Rent','Internet','Investment','Clothes','Transport','Health','Subscriptions','Leisure','Ads','Stock','Other'],ACC=['CIH Bank','Payoneer','Cash'];
+const rate=c=>c=='MAD'?1:(cfg().rates?.[c]>0?cfg().rates[c]:CUR[c]||1),mad=x=>(+x.amt||0)*rate(x.cur),fmt=n=>Math.round(n).toLocaleString('en-US');
+const srcName=a=>a=='x'?'Other':area(a)[0],srcCol=a=>a=='x'?'#7a8c92':area(a)[1];
+let mm='',mk='in';
+const catOpts=(k,v)=>(k=='in'?[...Object.keys(AR0),'x'].map(a=>[a,srcName(a)]):XC.map(c=>[c,c])).map(([a,n])=>`<option value="${E(a)}" ${a==v?'selected':''}>${E(n)}</option>`).join('');
+const fillCat=()=>{$('#mcat').innerHTML=catOpts(mk,mk=='in'?lsGet('area')||'gcc':'Food')};
+const shiftMM=n=>{const[y,m]=mm.split('-').map(Number);mm=iso(new Date(y,m-1+n,1)).slice(0,7);draw()};
+function dMoney(){const t=today();mm=mm||t.slice(0,7);const[y,m]=mm.split('-').map(Number);T('#mmt',MN[m-1]+' '+y);
+ if(!$('#mcat').options.length)fillCat();$$('#mkind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==mk));
+ const L=[...S.money.values()].filter(x=>(x.d||'').startsWith(mm)).sort((a,b)=>b.d.localeCompare(a.d)||b.c-a.c),inc=L.filter(x=>x.k=='in'),ex=L.filter(x=>x.k=='ex'),sum=l=>l.reduce((q,x)=>q+mad(x),0);
+ const I=sum(inc),X=sum(ex),N=I-X,cod=sum(inc.filter(x=>x.a=='gcc'||x.a=='ma')),pl=sum(inc.filter(x=>x.a=='dp'));
+ T('#mnet',(N<0?'-':'')+fmt(Math.abs(N))+' MAD');
+ H('#mnums',[['COD income',cod],['Platform income',pl],['Other income',I-cod-pl],['Spent',X]].map(([a,b])=>`<div><b>${fmt(b)}</b><span>${a}, MAD</span></div>`).join(''));
+ const tg=cfg().save||0,p=tg?Math.max(0,Math.min(1,N/tg)):(I>0?Math.max(0,N/I):0);$('#msbar').style.width=p*100+'%';
+ T('#msave',tg?`Savings target ${fmt(tg)} MAD. ${N>=tg?'Reached.':fmt(tg-Math.max(0,N))+' MAD to go.'}`:(I>0?`You keep ${Math.round(Math.max(0,N)/I*100)}% of your income. Set a savings target in Budget and rates.`:'Set a savings target in Budget and rates.'));
+ const bs={};inc.forEach(x=>{bs[x.a]=(bs[x.a]||0)+mad(x)});const mx=Math.max(1,...Object.values(bs));
+ H('#minc',Object.entries(bs).sort((a,b)=>b[1]-a[1]).map(([a,v])=>`<div style="--c:${srcCol(a)}"><span>${E(srcName(a))}</span><i style="width:${v/mx*100}%"></i><span class="soft">${fmt(v)}</span></div>`).join('')||'<p class="empty">Add your first income: COD sales, platform payments or anything else.</p>');
+ const sp={};ex.forEach(x=>{sp[x.cat]=(sp[x.cat]||0)+mad(x)});const bd=cfg().bud||{},cats=[...XC,...Object.keys(sp).filter(k=>!XC.includes(k))].filter(k=>sp[k]||bd[k]);
+ H('#mbud',cats.map(k=>{const s=sp[k]||0,b=bd[k]||0,r=b?s/b:0,col=!b?'var(--act)':r>1?'var(--bad)':r>.8?'#c78a1e':'var(--act)';return`<div class="bud"><div class="row"><span class="grow">${E(k)}</span><span${b&&r>1?' style="color:var(--bad)"':''}>${fmt(s)}${b?' / '+fmt(b):''}</span></div><i class="b" style="--w:${Math.min(100,b?r*100:X?s/X*100:0)}%;--c:${col}"></i>${b&&r>1?`<small style="color:var(--bad)">Over by ${fmt(s-b)} MAD</small>`:''}</div>`}).join('')||'<p class="empty">Add an expense, then set budgets in Budget and rates.</p>');
+ const ac=Object.fromEntries(ACC.map(a=>[a,0]));L.forEach(x=>{ac[x.acc]=(ac[x.acc]||0)+(x.k=='in'?1:-1)*mad(x)});
+ H('#macc',Object.entries(ac).map(([a,v])=>`<p class="row" style="padding:6px 0"><span class="grow">${E(a)}</span><b>${v<0?'-':''}${fmt(Math.abs(v))} MAD</b></p>`).join(''));
+ H('#mlist',L.map(x=>`<div class="mr" data-id="${E(x.id)}"><button class="mrow" data-act="medit"><span><b>${E(x.n||(x.k=='in'?srcName(x.a):x.cat))}</b><small class="soft">${D(x.d).getDate()} ${MN[D(x.d).getMonth()]}, ${E(x.k=='in'?srcName(x.a):x.cat)}, ${E(x.acc)}</small></span><b class="${x.k=='in'?'pos':'neg'}">${x.k=='in'?'+':'-'}${fmt(x.amt)} ${E(x.cur)}</b></button></div>`).join('')||'<p class="empty">Nothing this month yet. Add income or an expense above.</p>')}
+$('#moneyf').onsubmit=e=>{e.preventDefault();const a=parseFloat($('#mamt').value.replace(',','.'));if(!(a>0)||!isFinite(a)){toast('Enter an amount above 0.');return $('#mamt').focus()}if(!ready)return toast('One moment, still loading.');
+ const t=today(),d=mm==t.slice(0,7)?t:mm+'-01';
+ save('money',uid(),{k:mk,amt:Math.round(a*100)/100,cur:$('#mcur').value,a:mk=='in'?$('#mcat').value:'x',cat:mk=='ex'?$('#mcat').value:'',acc:$('#macct').value,n:$('#mnote').value.trim().slice(0,120),d,c:Date.now()});
+ $('#mamt').value='';$('#mnote').value='';toast(mk=='in'?'Income saved.':'Expense saved.')};
+function moneyDlg(id){const x=S.money.get(id);if(!x)return;
+ ask(`<h2>Edit entry</h2><label>Type<select name="k" id="d-k"><option value="in" ${x.k=='in'?'selected':''}>Income</option><option value="ex" ${x.k=='ex'?'selected':''}>Expense</option></select></label><div class="two"><label>Amount<input name="amt" id="d-amt" type="number" inputmode="decimal" min="0.01" step="any" required value="${E(x.amt)}"></label><label>Currency<select name="cur" id="d-cur">${Object.keys(CUR).map(c=>`<option ${c==x.cur?'selected':''}>${c}</option>`).join('')}</select></label></div><label>Source or category<select name="cat" id="d-cat">${catOpts(x.k,x.k=='in'?x.a:x.cat)}</select></label><label>Account<select name="acc" id="d-acc">${ACC.map(a=>`<option ${a==x.acc?'selected':''}>${a}</option>`).join('')}</select></label><label>Note<input name="n" id="d-n" maxlength="120" value="${E(x.n)}"></label><label>Date<input type="date" name="d" id="d-d" value="${E(x.d)}"></label>${foot(1)}`,(o,v)=>{
+  if(v=='del'){const b={...x};save('money',id,null);return toast('Deleted.',()=>save('money',id,b))}
+  save('money',id,{k:o.k,amt:+o.amt,cur:o.cur,a:o.k=='in'?o.cat:'x',cat:o.k=='ex'?o.cat:'',acc:o.acc,n:o.n.trim(),d:o.d||x.d})});
+ $('#d-k').onchange=e=>{$('#d-cat').innerHTML=catOpts(e.target.value,'')}}
+function moneySet(){const c=cfg(),b=c.bud||{};
+ ask(`<h2>Budget and rates</h2><p class="soft">Everything is shown in MAD. Check the rates against your bank, they are only a starting guess.</p><div class="two">${['USD','EUR','AED','SAR'].map(k=>`<label>1 ${k} in MAD<input name="r${k}" id="d-r${k}" type="number" inputmode="decimal" min="0.01" step="any" required value="${rate(k)}"></label>`).join('')}</div><label>Monthly savings target (MAD)<input name="sv" id="d-sv" type="number" inputmode="decimal" min="0" step="any" value="${c.save||''}"></label><p class="soft">Monthly budget per category in MAD. Leave empty for no limit.</p><div class="two">${XC.map(k=>`<label>${k}<input name="b_${k}" id="d-b-${k}" type="number" inputmode="decimal" min="0" step="any" value="${b[k]||''}"></label>`).join('')}</div>${foot()}`,o=>{
+  save('conf','main',{rates:{USD:+o.rUSD,EUR:+o.rEUR,AED:+o.rAED,SAR:+o.rSAR},save:+o.sv||0,bud:Object.fromEntries(XC.map(k=>[k,+o['b_'+k]||0]))});toast('Saved.')})}
+$('#v-week').addEventListener('change',e=>{const q=e.target.closest('.wr');if(!q||!ready)return;save('weeks',wk,{w:wk,[q.dataset.k]:q.value.trim().slice(0,2000)})});
+const A={mk:(i,b)=>{mk=b.dataset.n;fillCat();draw()},mmprev:()=>shiftMM(-1),mmnext:()=>shiftMM(1),medit:i=>moneyDlg(i),msettings:moneySet,hk:(i,b)=>toggleRep(i,b.dataset.d),plan:()=>wiz('day'),planw:()=>wiz('week'),spark:()=>spark(),sparksave:()=>sparkSave(),ifilt:(i,b)=>{ifilt=b.dataset.n;draw()},i2t:i=>idea2task(i),iedit:i=>ideaDlg(i),settings:setDlg,dump:dumpDlg,close:closeDlg,urge,pstop:()=>urgeEnd(),pwin:()=>{urgeEnd('u')},plose:()=>urgeEnd('x'),
  tick:i=>{toggleTask(i);pop(i)},rtick:i=>{toggleRep(i);pop(i)},edit:i=>taskDlg(i),redit:i=>repDlg(i),newhabit:()=>repDlg(),newrep:()=>repDlg(null,'task'),
  start:i=>{if(F.run||F.left!=null){toast('A focus session is already running.')}else{F.ref=i;F.free=0}location.hash='focus'},
  late0:()=>{const t=today();tasks().filter(x=>!x.done&&x.d&&x.d<t).forEach(x=>save('tasks',x.id,{d:t,big:x.big&&bigN(t)<3}))},latew:()=>{const t=today();tasks().filter(x=>!x.done&&x.d&&x.d<t).forEach(x=>save('tasks',x.id,{d:'',w:mon(t),big:false}))},
