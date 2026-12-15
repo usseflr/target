@@ -1,6 +1,6 @@
 # Target
 
-A personal planner: guided day and week plans, tasks, monthly and yearly goals, habits with a weekly tracker and review, a focus timer, a one-minute pause for social media urges, an ideas notebook, and a money manager (COD income, platform income, budgets, savings).
+A personal planner: guided day and week plans, tasks, monthly and yearly goals, habits with a weekly tracker and review, a focus timer, a one-minute pause for social media urges, an ideas notebook, a dashboard with weekly, monthly and yearly goals, a vision board, and a money manager (COD income, platform income, budgets, savings).
 
 It is a static site with no build step and no server.
 
